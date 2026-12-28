@@ -1,0 +1,1374 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mayur &  — Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#F9F4EA',
+              200: '#EFE6D5',
+            },
+            gold: {
+              300: '#E5CFA3',
+              400: '#D4B57B',
+              500: '#C5A059',
+              600: '#A68341',
+            },
+            maroon: {
+              700: '#7B2D35',
+              800: '#642029',
+              900: '#47151C',
+            },
+            terracotta: '#A94B3F',
+            ink: '#2E2320',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & DESKTOP MOBILE-FRAME PRESENTATION
+       ===================================================================== */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #1F1614;
+      background-image: radial-gradient(circle at 50% 20%, #3A2622 0%, #1C1311 75%);
+      color: #2E2320;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #F9F4EA;
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #FDFBF7 0%, #F6EFE2 100%);
+      background-size: 24px 24px, 100% 100%;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 160, 89, 0.25);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 460px) {
+      body {
+        background: #F9F4EA;
+      }
+      .mobile-shell {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+
+    /* =====================================================================
+       1. 3D BOOK COVER OPENING ANIMATION
+       ===================================================================== */
+    .book-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      pointer-events: auto;
+      perspective: 1800px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .book-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .book-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      perspective: 1800px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .book-leaf {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.75s;
+      cursor: pointer;
+    }
+
+    .book-overlay.is-open .book-leaf {
+      transform: rotateY(-108deg);
+      opacity: 0;
+    }
+
+    .book-cover-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #47151C;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(123, 45, 53, 0.92), rgba(71, 21, 28, 0.98)),
+        repeating-linear-gradient(45deg, rgba(197, 160, 89, 0.04) 0px, rgba(197, 160, 89, 0.04) 2px, transparent 2px, transparent 14px);
+    }
+
+    /* Ken Burns slow zoom on Hero Photo #1 inside Gold Arch */
+    @keyframes kenBurnsSlow {
+      0% {
+        transform: scale(1.02) translate(0, 0);
+      }
+      50% {
+        transform: scale(1.12) translate(-1.5%, -1%);
+      }
+      100% {
+        transform: scale(1.02) translate(0, 0);
+      }
+    }
+
+    .ken-burns {
+      animation: kenBurnsSlow 18s ease-in-out infinite;
+    }
+
+    .gold-arch-frame {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      border: 1.5px solid rgba(212, 181, 123, 0.85);
+      box-shadow:
+        inset 0 0 0 5px rgba(71, 21, 28, 0.35),
+        0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-arch-frame {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      border: 1.5px solid #C5A059;
+      padding: 6px;
+      background: linear-gradient(180deg, rgba(197,160,89,0.22), rgba(197,160,89,0.05));
+    }
+
+    .hero-arch-inner {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle pulse for Tap to Open */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+    .float-hint {
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       2. PULLABLE SILK TASSEL DATE REVEAL
+       ===================================================================== */
+    .tassel-track {
+      position: relative;
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .tassel-cord {
+      position: absolute;
+      top: 0;
+      width: 2.5px;
+      height: 54px;
+      background: linear-gradient(180deg, #A68341 0%, #E5CFA3 50%, #C5A059 100%);
+      border-radius: 99px;
+      transition: height 0.12s linear;
+    }
+
+    .tassel-handle {
+      position: absolute;
+      top: 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.12s linear;
+      z-index: 10;
+    }
+
+    .tassel-handle:active {
+      cursor: grabbing;
+    }
+
+    .tassel-knot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F3E2BA, #C5A059 60%, #8A692C);
+      box-shadow: 0 3px 8px rgba(71, 21, 28, 0.3);
+      border: 1px solid #F6E9CB;
+    }
+
+    .tassel-bell {
+      width: 26px;
+      height: 16px;
+      margin-top: -2px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(90deg, #8F6C2D, #E8D2A4, #B89146, #8F6C2D);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .tassel-fringe {
+      width: 28px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        90deg,
+        #C5A059 0px,
+        #E6D0A0 2px,
+        #9F7932 3px,
+        #D4B57B 4px
+      );
+      border-radius: 2px 2px 8px 8px;
+      box-shadow: 0 8px 14px rgba(71, 21, 28, 0.22);
+      transform-origin: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .date-reveal-panel {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      overflow: hidden;
+      transition: max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.75s ease 0.1s,
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .date-reveal-panel.is-revealed {
+      max-height: 460px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Sparkle burst on reveal */
+    @keyframes sparklePop {
+      0% { transform: scale(0) translateY(0); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: scale(1.15) translateY(-28px); opacity: 0; }
+    }
+    .sparkle-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D4B57B;
+      pointer-events: none;
+      animation: sparklePop 1s ease-out forwards;
+    }
+
+    /* =====================================================================
+       4 & 5. SWIPEABLE TRACKS & CAROUSEL
+       ===================================================================== */
+    .swipe-viewport {
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .swipe-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .swipe-slide {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    /* Hide scrollbars cleanly for tab strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle fade-up reveal for sections */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music equalizer bars */
+    @keyframes eqBar {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+    .eq-playing span:nth-child(1) { animation: eqBar 0.9s ease-in-out infinite; }
+    .eq-playing span:nth-child(2) { animation: eqBar 0.7s ease-in-out infinite 0.15s; }
+    .eq-playing span:nth-child(3) { animation: eqBar 1.0s ease-in-out infinite 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. FULL-SCREEN BOOK COVER OVERLAY (TAP TO OPEN)
+       ===================================================================== -->
+  <div id="bookOverlay" class="book-overlay" role="dialog" aria-label="Wedding Invitation Cover">
+    <div class="book-stage">
+      <div id="bookLeaf" class="book-leaf" title="Tap to open invitation">
+        <div class="book-cover-bg flex flex-col items-center justify-between px-6 py-8 text-ivory-50">
+          <!-- Decorative top hairline -->
+          <div class="flex flex-col items-center gap-1.5 w-full">
+            <span class="font-sans text-[10px] tracking-[0.34em] uppercase text-gold-300/90">
+              Shubh Vivah
+            </span>
+            <div class="w-16 h-px bg-gold-400/50"></div>
+          </div>
+
+          <!-- Central Gold Arch with Photo #1 Blurred Ken Burns Background -->
+          <div class="gold-arch-frame relative w-full max-w-[290px] aspect-[3/4.2] overflow-hidden flex flex-col items-center justify-center p-5 text-center my-4">
+            <img
+              id="coverPhoto"
+              src=""
+              alt="Couple Portrait"
+              class="absolute inset-0 w-full h-full object-cover ken-burns opacity-40 blur-[3px] scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-maroon-900/55 via-maroon-900/45 to-maroon-900/80"></div>
+
+            <div class="relative z-10 flex flex-col items-center justify-center h-full py-4">
+              <p class="font-sans text-[10px] tracking-[0.28em] uppercase text-gold-300 mb-3">
+                The Wedding Of
+              </p>
+              <h1 id="coverNames" class="font-display text-4xl leading-tight tracking-wide text-ivory-50 drop-shadow-sm">
+                Aarav<br /><span class="font-serif italic text-gold-300 text-3xl">&amp;</span><br />Ananya
+              </h1>
+              <div class="w-12 h-px bg-gold-400/70 my-4"></div>
+              <p id="coverFamilies" class="font-serif italic text-sm text-ivory-200/90 leading-relaxed max-w-[220px]">
+                Together with their families
+              </p>
+            </div>
+          </div>
+
+          <!-- Tap to Open Prompt -->
+          <div class="flex flex-col items-center gap-2 float-hint">
+            <div class="w-9 h-9 rounded-full border border-gold-300/60 bg-gold-400/10 flex items-center justify-center backdrop-blur-sm">
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <span class="font-sans text-[11px] tracking-[0.26em] uppercase text-gold-300">
+              Tap to Open
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN MOBILE INVITATION CANVAS
+       ===================================================================== -->
+  <main class="mobile-shell pb-16">
+
+    <!-- Top Floating Discreet Controls: Music Toggle & Customize Note -->
+    <div class="fixed top-4 right-4 sm:right-[calc(50%-204px)] z-40 flex items-center gap-2">
+      <button
+        id="customizeBtn"
+        type="button"
+        class="px-3 py-2 rounded-full bg-ivory-50/90 backdrop-blur-md border border-gold-400/50 text-maroon-900 text-[10px] font-sans font-medium tracking-[0.14em] uppercase shadow-md active:scale-95 transition"
+        title="How to customize this invitation"
+      >
+        Customize
+      </button>
+
+      <button
+        id="musicToggle"
+        type="button"
+        aria-label="Toggle Background Music"
+        class="w-10 h-10 rounded-full bg-maroon-900/90 backdrop-blur-md border border-gold-400/60 text-gold-300 flex items-center justify-center shadow-lg active:scale-95 transition"
+      >
+        <div id="eqIcon" class="flex items-end gap-[2.5px] h-4">
+          <span class="w-[2.5px] h-[5px] bg-gold-300 rounded-full"></span>
+          <span class="w-[2.5px] h-[9px] bg-gold-300 rounded-full"></span>
+          <span class="w-[2.5px] h-[5px] bg-gold-300 rounded-full"></span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Customize Info Modal (Discreet) -->
+    <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-5">
+      <div class="w-full max-w-[360px] rounded-2xl bg-ivory-50 border border-gold-400/60 p-6 shadow-2xl text-ink">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-lg text-maroon-900">Easy Customization</h3>
+          <button id="closeCustomize" class="w-8 h-8 rounded-full bg-ivory-200 text-maroon-900 flex items-center justify-center text-sm">&times;</button>
+        </div>
+        <p class="font-sans text-xs leading-relaxed text-ink/80 mb-3">
+          Open this HTML file in any text editor and update the <code class="px-1.5 py-0.5 rounded bg-ivory-200 text-maroon-900 font-semibold">WEDDING_CONFIG</code> object at the top of the <code class="px-1.5 py-0.5 rounded bg-ivory-200 text-maroon-900">&lt;script&gt;</code> tag.
+        </p>
+        <ul class="font-sans text-xs text-ink/80 space-y-1.5 list-disc pl-4 mb-4">
+          <li>Couple &amp; parents' names</li>
+          <li>Wedding date, ceremony time &amp; `.ics` calendar details</li>
+          <li>4 functions, timings, dress codes &amp; color swatches</li>
+          <li>All 4 photo URLs &amp; story captions</li>
+          <li>Venue address &amp; Google Maps link</li>
+          <li>Optional MP3 track via <code class="text-maroon-900">audioSrc</code></li>
+        </ul>
+        <button id="closeCustomizeBtn" class="w-full py-2.5 rounded-xl bg-maroon-900 text-ivory-50 font-sans text-xs tracking-widest uppercase">
+          Got it
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         HERO SECTION: Couple & Families inside Thin Gold Arch
+         ================================================================= -->
+    <section class="relative px-6 pt-16 pb-10 text-center">
+      <p class="font-sans text-[10px] tracking-[0.32em] uppercase text-terracotta font-medium mb-2">
+        With the blessings of the almighty
+      </p>
+      <div class="flex items-center justify-center gap-3 mb-7">
+        <span class="h-px w-10 bg-gold-400/70"></span>
+        <span class="text-gold-500 text-xs">✦</span>
+        <span class="h-px w-10 bg-gold-400/70"></span>
+      </div>
+
+      <!-- Thin Gold Arch Portrait -->
+      <div class="hero-arch-frame mx-auto max-w-[300px] shadow-xl">
+        <div class="hero-arch-inner aspect-[3/3.9] flex items-center justify-center p-5">
+          <img
+            id="heroPhoto"
+            src=""
+            alt="Aarav and Ananya"
+            class="absolute inset-0 w-full h-full object-cover ken-burns opacity-55 blur-[2px]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-ivory-50/75 via-ivory-50/55 to-ivory-100/90"></div>
+
+          <div class="relative z-10 flex flex-col items-center justify-center text-center">
+            <p class="font-serif italic text-sm text-maroon-800 mb-3">
+              Mr. &amp; Mrs. Sharma<br />
+              cordially invite you to celebrate<br />
+              the wedding of their son
+            </p>
+
+            <h2 id="groomNameHero" class="font-display text-3xl text-maroon-900 tracking-wide leading-tight">
+              Aarav Sharma
+            </h2>
+            <p id="groomParentsHero" class="font-sans text-[10px] tracking-[0.12em] uppercase text-ink/75 mt-1">
+              S/o Mr. Rajesh &amp; Mrs. Sunita Sharma
+            </p>
+
+            <span class="font-serif italic text-2xl text-gold-600 my-2.5">weds</span>
+
+            <h2 id="brideNameHero" class="font-display text-3xl text-maroon-900 tracking-wide leading-tight">
+              Ananya Patel
+            </h2>
+            <p id="brideParentsHero" class="font-sans text-[10px] tracking-[0.12em] uppercase text-ink/75 mt-1">
+              D/o Mr. Vikram &amp; Mrs. Meera Patel
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p id="closingLineHero" class="font-serif italic text-base text-maroon-800/90 mt-6">
+        With love, the Sharma &amp; Patel families
+      </p>
+    </section>
+
+    <!-- Ornamental Divider -->
+    <div class="flex items-center justify-center gap-3 px-10 my-2">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-400/70 to-gold-400/70"></div>
+      <span class="text-gold-500 text-sm">❖</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold-400/70 to-gold-400/70"></div>
+    </div>
+
+    <!-- =================================================================
+         2. PULLABLE SILK TASSEL DATE REVEAL + 3. ADD TO CALENDAR (.ics)
+         ================================================================= -->
+    <section id="dateRevealSection" class="reveal-section px-6 py-10 text-center relative">
+      <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-terracotta font-medium mb-1">
+        Save The Date
+      </p>
+      <h3 class="font-display text-2xl text-maroon-900 mb-2">
+        Pull the Tassel
+      </h3>
+      <p id="tasselHint" class="font-serif italic text-sm text-ink/70 mb-2">
+        Drag the golden tassel downward (or tap it) to reveal our wedding date
+      </p>
+
+      <!-- Tassel Interactive Area -->
+      <div id="tasselTrack" class="tassel-track mx-auto max-w-[240px]">
+        <div id="tasselCord" class="tassel-cord"></div>
+        <div id="tasselHandle" class="tassel-handle" role="button" tabindex="0" aria-label="Pull tassel to reveal wedding date">
+          <div class="tassel-knot"></div>
+          <div class="tassel-bell"></div>
+          <div id="tasselFringe" class="tassel-fringe"></div>
+        </div>
+        <div id="sparkleLayer" class="absolute inset-0 pointer-events-none"></div>
+      </div>
+
+      <!-- Revealed Date Card -->
+      <div id="dateRevealPanel" class="date-reveal-panel">
+        <div class="mt-2 p-6 rounded-2xl bg-ivory-50 border border-gold-400/70 shadow-lg relative overflow-hidden">
+          <div class="absolute inset-1.5 rounded-xl border border-gold-300/40 pointer-events-none"></div>
+          <p id="weddingDayText" class="font-sans text-[11px] tracking-[0.28em] uppercase text-terracotta font-medium">
+            Saturday
+          </p>
+          <p id="weddingDateText" class="font-display text-4xl text-maroon-900 my-1.5 tracking-wide">
+            14 February 2027
+          </p>
+          <p id="weddingCeremonyText" class="font-serif italic text-lg text-ink/85 mb-5">
+            Wedding Pheras at 10:30 AM
+          </p>
+
+          <!-- 3. Add to Calendar Button (.ics) -->
+          <button
+            id="addToCalendarBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-maroon-900 text-ivory-50 font-sans text-xs font-medium tracking-[0.16em] uppercase shadow-md hover:bg-maroon-800 active:scale-[0.98] transition"
+          >
+            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            Add to Calendar
+          </button>
+          <p id="calendarStatus" class="font-sans text-[11px] text-gold-600 mt-2 h-4"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ornamental Divider -->
+    <div class="flex items-center justify-center gap-3 px-10 my-2">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-400/70 to-gold-400/70"></div>
+      <span class="text-gold-500 text-sm">✦</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold-400/70 to-gold-400/70"></div>
+    </div>
+
+    <!-- =================================================================
+         4. SWIPEABLE FUNCTIONS & DRESS CODE
+         ================================================================= -->
+    <section class="reveal-section py-10">
+      <div class="px-6 text-center mb-5">
+        <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-terracotta font-medium mb-1">
+          The Celebrations
+        </p>
+        <h3 class="font-display text-2xl text-maroon-900">
+          Wedding Itinerary
+        </h3>
+        <p class="font-serif italic text-sm text-ink/70 mt-1">
+          Swipe or tap a function to explore dress codes &amp; colors
+        </p>
+      </div>
+
+      <!-- Pill Tabs -->
+      <div id="functionTabs" class="flex gap-2 overflow-x-auto no-scrollbar px-6 pb-4"></div>
+
+      <!-- Swipeable Function Cards -->
+      <div id="functionsViewport" class="swipe-viewport px-6">
+        <div id="functionsTrack" class="swipe-track"></div>
+      </div>
+
+      <!-- Dots Indicator -->
+      <div id="functionsDots" class="flex justify-center gap-2 mt-4"></div>
+    </section>
+
+    <!-- Ornamental Divider -->
+    <div class="flex items-center justify-center gap-3 px-10 my-2">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-400/70 to-gold-400/70"></div>
+      <span class="text-gold-500 text-sm">❖</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold-400/70 to-gold-400/70"></div>
+    </div>
+
+    <!-- =================================================================
+         5. "OUR STORY" PHOTO CAROUSEL
+         ================================================================= -->
+    <section class="reveal-section py-10">
+      <div class="px-6 text-center mb-6">
+        <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-terracotta font-medium mb-1">
+          A Journey of Love
+        </p>
+        <h3 class="font-display text-2xl text-maroon-900">
+          Our Story
+        </h3>
+      </div>
+
+      <div class="relative px-6">
+        <div id="storyViewport" class="swipe-viewport rounded-2xl border border-gold-400/60 bg-ivory-50 p-2 shadow-lg">
+          <div id="storyTrack" class="swipe-track"></div>
+        </div>
+
+        <!-- Prev / Next Arrows -->
+        <button
+          id="storyPrev"
+          type="button"
+          aria-label="Previous photo"
+          class="absolute left-3 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-ivory-50/90 border border-gold-400/70 text-maroon-900 flex items-center justify-center shadow-md active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <button
+          id="storyNext"
+          type="button"
+          aria-label="Next photo"
+          class="absolute right-3 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-ivory-50/90 border border-gold-400/70 text-maroon-900 flex items-center justify-center shadow-md active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="storyDots" class="flex justify-center gap-2 mt-4"></div>
+    </section>
+
+    <!-- Ornamental Divider -->
+    <div class="flex items-center justify-center gap-3 px-10 my-2">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold-400/70 to-gold-400/70"></div>
+      <span class="text-gold-500 text-sm">✦</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold-400/70 to-gold-400/70"></div>
+    </div>
+
+    <!-- =================================================================
+         6. VENUE & GOOGLE MAPS
+         ================================================================= -->
+    <section class="reveal-section px-6 py-10 text-center">
+      <p class="font-sans text-[10px] tracking-[0.3em] uppercase text-terracotta font-medium mb-1">
+        The Venue
+      </p>
+      <h3 id="venueNameText" class="font-display text-2xl text-maroon-900 mb-3">
+        The Royal Heritage Palace
+      </h3>
+
+      <div class="rounded-2xl bg-ivory-50 border border-gold-400/60 p-6 shadow-md">
+        <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-maroon-900/10 text-maroon-900 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+
+        <p id="venueAddressText" class="font-serif text-lg text-ink leading-relaxed mb-2">
+          Lake Pichola Road, Udaipur,<br />Rajasthan 313001, India
+        </p>
+        <p id="venueNoteText" class="font-sans text-xs text-ink/70 mb-5">
+          Valet parking is available at the main palace courtyard entrance.
+        </p>
+
+        <a
+          id="mapsLinkBtn"
+          href="https://maps.google.com/?q=Udaipur+Lake+Pichola+Rajasthan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-full bg-maroon-900 text-ivory-50 font-sans text-xs font-medium tracking-[0.18em] uppercase shadow-md hover:bg-maroon-800 active:scale-[0.98] transition"
+        >
+          <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+          </svg>
+          Open in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer Sign-Off -->
+    <footer class="px-6 pt-4 pb-8 text-center">
+      <div class="w-12 h-px bg-gold-400/70 mx-auto mb-5"></div>
+      <p id="footerClosing" class="font-serif italic text-lg text-maroon-900">
+        We cannot wait to celebrate with you!
+      </p>
+      <p id="footerMonogram" class="font-display text-2xl text-gold-600 tracking-widest mt-3">
+        A &amp; A
+      </p>
+      <p class="font-sans text-[10px] tracking-[0.24em] uppercase text-ink/50 mt-2">
+        14 · 02 · 2027 · Udaipur
+      </p>
+    </footer>
+  </main>
+
+  <!-- Optional Audio Element (used only if audioSrc is provided in WEDDING_CONFIG) -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <script>
+    /**
+     * =====================================================================
+     * EASY-TO-EDIT WEDDING CONFIGURATION
+     * Replace any detail below to personalize the entire invitation website.
+     * =====================================================================
+     */
+    const WEDDING_CONFIG = {
+      couple: {
+        groomName: 'Aarav Sharma',
+        groomShort: 'Aarav',
+        groomParents: 'Son of Mr. Rajesh & Mrs. Sunita Sharma',
+        brideName: 'Ananya Patel',
+        brideShort: 'Ananya',
+        brideParents: 'Daughter of Mr. Vikram & Mrs. Meera Patel',
+        monogram: 'A & A',
+        closingLine: 'With love, the Sharma & Patel families',
+      },
+      wedding: {
+        day: 'Saturday',
+        dateDisplay: '14 February 2027',
+        ceremony: 'Wedding Pheras at 10:30 AM',
+        // ISO-like local strings for .ics calendar generation (YYYYMMDDTHHMMSS)
+        icsStart: '20270214T103000',
+        icsEnd: '20270214T143000',
+        icsTitle: 'Aarav & Ananya Wedding Pheras',
+        icsDescription: 'Join us in celebrating the wedding ceremony of Aarav Sharma & Ananya Patel.',
+      },
+      venue: {
+        name: 'The Royal Heritage Palace',
+        address: 'Lake Pichola Road, Udaipur, Rajasthan 313001, India',
+        note: 'Valet parking is available at the main palace courtyard entrance.',
+        googleMapsUrl: 'https://maps.google.com/?q=Lake+Pichola+Udaipur+Rajasthan',
+      },
+      // Leave audioSrc empty ('') to use the built-in gentle Web Audio ambient chord pad,
+      // or paste a direct MP3 URL / relative path like './music/wedding-song.mp3'.
+      audioSrc: '',
+      functions: [
+        {
+          id: 'mata-pujan',
+          shortTitle: 'Dholki',
+          title: 'Mata Pujan & Dholki',
+          dayDate: 'Thursday, 12 Feb 2027',
+          time: '5:00 PM onwards',
+          dressCode: 'Festive Indian',
+          colorTheme: 'Marigold & Ivory',
+          swatches: ['#E89F24', '#F9F4EA', '#C5A059'],
+          note: 'An intimate evening of prayers, traditional folk songs, and warm beginnings.',
+        },
+        {
+          id: 'haldi-mehndi',
+          shortTitle: 'Haldi',
+          title: 'Haldi & Mehndi',
+          dayDate: 'Friday, 13 Feb 2027',
+          time: '11:00 AM onwards',
+          dressCode: 'Bright Casual / Kurta',
+          colorTheme: 'Sunshine Yellow & Sage',
+          swatches: ['#F2C94C', '#9CAF88', '#F6E8C3'],
+          note: 'Sunlit courtyards, marigold petals, henna artistry, and joyful music.',
+        },
+        {
+          id: 'sangeet-barat',
+          shortTitle: 'Sangeet',
+          title: 'Sangeet & Barat',
+          dayDate: 'Friday, 13 Feb 2027',
+          time: '7:00 PM onwards',
+          dressCode: 'Indo-Western Glam',
+          colorTheme: 'Emerald & Gold',
+          swatches: ['#1F5E4B', '#C5A059', '#0F362B'],
+          note: 'A sparkling night of dance performances, celebration, and grand feasts.',
+        },
+        {
+          id: 'pheras-reception',
+          shortTitle: 'Pheras',
+          title: 'Wedding Pheras & Reception',
+          dayDate: 'Saturday, 14 Feb 2027',
+          time: '10:30 AM onwards',
+          dressCode: 'Traditional Royal',
+          colorTheme: 'Ivory, Crimson & Gold',
+          swatches: ['#F9F4EA', '#7B2D35', '#C5A059'],
+          note: 'Sacred vows under the floral mandap followed by a royal lunch reception.',
+        },
+      ],
+      photos: [
+        {
+          url: 'https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=900&q=80',
+          caption: 'The moment we realized forever felt just right.',
+          tag: 'First Glance',
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
+          caption: 'Countless cups of chai, laughter, and quiet evening walks.',
+          tag: 'Growing Together',
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=900&q=80',
+          caption: 'Two hearts, two families, one timeless celebration.',
+          tag: 'The Proposal',
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+          caption: 'Counting down the days until we walk the sacred seven steps.',
+          tag: 'Forever Begins',
+        },
+      ],
+    };
+
+    const FALLBACK_IMG =
+      'https://placehold.co/800x1000/642029/E5CFA3?text=Aarav+%26+Ananya';
+
+    function setImgWithFallback(imgEl, url) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_IMG;
+      };
+      imgEl.src = url;
+    }
+
+    /* =====================================================================
+       POPULATE CONTENT FROM CONFIG
+       ===================================================================== */
+    function initContent() {
+      const c = WEDDING_CONFIG.couple;
+      const w = WEDDING_CONFIG.wedding;
+      const v = WEDDING_CONFIG.venue;
+
+      document.getElementById('coverNames').innerHTML =
+        `${c.groomShort}<br /><span class="font-serif italic text-gold-300 text-3xl">&amp;</span><br />${c.brideShort}`;
+      document.getElementById('coverFamilies').textContent = c.closingLine;
+
+      document.getElementById('groomNameHero').textContent = c.groomName;
+      document.getElementById('groomParentsHero').textContent = c.groomParents;
+      document.getElementById('brideNameHero').textContent = c.brideName;
+      document.getElementById('brideParentsHero').textContent = c.brideParents;
+      document.getElementById('closingLineHero').textContent = c.closingLine;
+
+      setImgWithFallback(document.getElementById('coverPhoto'), WEDDING_CONFIG.photos[0].url);
+      setImgWithFallback(document.getElementById('heroPhoto'), WEDDING_CONFIG.photos[0].url);
+
+      document.getElementById('weddingDayText').textContent = w.day;
+      document.getElementById('weddingDateText').textContent = w.dateDisplay;
+      document.getElementById('weddingCeremonyText').textContent = w.ceremony;
+
+      document.getElementById('venueNameText').textContent = v.name;
+      document.getElementById('venueAddressText').textContent = v.address;
+      document.getElementById('venueNoteText').textContent = v.note;
+      document.getElementById('mapsLinkBtn').href = v.googleMapsUrl;
+      document.getElementById('footerMonogram').textContent = c.monogram;
+    }
+
+    /* =====================================================================
+       1. BOOK COVER OPENING
+       ===================================================================== */
+    const bookOverlay = document.getElementById('bookOverlay');
+    const bookLeaf = document.getElementById('bookLeaf');
+    let bookOpened = false;
+
+    function openBook() {
+      if (bookOpened) return;
+      bookOpened = true;
+      bookOverlay.classList.add('is-open');
+      setTimeout(() => {
+        bookOverlay.classList.add('is-hidden');
+        document.body.style.overflow = '';
+      }, 1100);
+    }
+
+    bookLeaf.addEventListener('click', openBook);
+
+    /* =====================================================================
+       2. PULLABLE SILK TASSEL DATE REVEAL
+       ===================================================================== */
+    const tasselHandle = document.getElementById('tasselHandle');
+    const tasselCord = document.getElementById('tasselCord');
+    const tasselFringe = document.getElementById('tasselFringe');
+    const dateRevealPanel = document.getElementById('dateRevealPanel');
+    const tasselHint = document.getElementById('tasselHint');
+    const sparkleLayer = document.getElementById('sparkleLayer');
+
+    let isDraggingTassel = false;
+    let tasselStartY = 0;
+    let tasselPulled = false;
+    let currentPull = 0;
+    const PULL_THRESHOLD = 46;
+    const MAX_PULL = 72;
+
+    function triggerSparkles() {
+      for (let i = 0; i < 12; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        dot.style.left = `${30 + Math.random() * 40}%`;
+        dot.style.top = `${35 + Math.random() * 35}%`;
+        dot.style.animationDelay = `${Math.random() * 0.25}s`;
+        sparkleLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 1200);
+      }
+    }
+
+    function revealDate() {
+      if (tasselPulled) return;
+      tasselPulled = true;
+      tasselCord.style.height = '88px';
+      tasselHandle.style.transform = 'translateY(34px)';
+      tasselFringe.style.transform = 'scaleX(1.12)';
+      dateRevealPanel.classList.add('is-revealed');
+      tasselHint.textContent = 'We look forward to welcoming you!';
+      triggerSparkles();
+    }
+
+    tasselHandle.addEventListener('pointerdown', (e) => {
+      if (tasselPulled) return;
+      isDraggingTassel = true;
+      tasselStartY = e.clientY;
+      tasselHandle.setPointerCapture(e.pointerId);
+    });
+
+    tasselHandle.addEventListener('pointermove', (e) => {
+      if (!isDraggingTassel || tasselPulled) return;
+      const dy = Math.max(0, Math.min(MAX_PULL, e.clientY - tasselStartY));
+      currentPull = dy;
+      tasselCord.style.height = `${54 + dy}px`;
+      tasselHandle.style.transform = `translateY(${dy}px)`;
+      if (dy >= PULL_THRESHOLD) {
+        isDraggingTassel = false;
+        revealDate();
+      }
+    });
+
+    function endTasselDrag() {
+      if (!isDraggingTassel) return;
+      isDraggingTassel = false;
+      if (!tasselPulled) {
+        // Gentle tap-to-pull fallback if user tapped lightly
+        if (currentPull < 8) {
+          revealDate();
+        } else {
+          tasselCord.style.height = '54px';
+          tasselHandle.style.transform = 'translateY(0px)';
+        }
+      }
+      currentPull = 0;
+    }
+
+    tasselHandle.addEventListener('pointerup', endTasselDrag);
+    tasselHandle.addEventListener('pointercancel', endTasselDrag);
+    tasselHandle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        revealDate();
+      }
+    });
+
+    /* =====================================================================
+       3. ADD TO CALENDAR (.ics FILE DOWNLOAD)
+       ===================================================================== */
+    document.getElementById('addToCalendarBtn').addEventListener('click', () => {
+      const w = WEDDING_CONFIG.wedding;
+      const v = WEDDING_CONFIG.venue;
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Wedding Invitation//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `SUMMARY:${w.icsTitle}`,
+        `DTSTART:${w.icsStart}`,
+        `DTEND:${w.icsEnd}`,
+        `LOCATION:${v.name}, ${v.address}`,
+        `DESCRIPTION:${w.icsDescription}`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Aarav-Ananya-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const status = document.getElementById('calendarStatus');
+      status.textContent = 'Calendar invite (.ics) downloaded!';
+      setTimeout(() => { status.textContent = ''; }, 3500);
+    });
+
+    /* =====================================================================
+       GENERIC TOUCH-SWIPE HELPER
+       ===================================================================== */
+    function bindSwipe(viewportEl, onSwipeLeft, onSwipeRight) {
+      let startX = 0;
+      let startY = 0;
+      let active = false;
+
+      viewportEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        active = true;
+      }, { passive: true });
+
+      viewportEl.addEventListener('touchend', (e) => {
+        if (!active) return;
+        active = false;
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const dx = endX - startX;
+        const dy = endY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) onSwipeLeft();
+          else onSwipeRight();
+        }
+      }, { passive: true });
+    }
+
+    /* =====================================================================
+       4. SWIPEABLE FUNCTIONS & DRESS CODE
+       ===================================================================== */
+    let activeFunctionIdx = 0;
+
+    function renderFunctions() {
+      const tabsEl = document.getElementById('functionTabs');
+      const trackEl = document.getElementById('functionsTrack');
+      const dotsEl = document.getElementById('functionsDots');
+
+      tabsEl.innerHTML = '';
+      trackEl.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      WEDDING_CONFIG.functions.forEach((fn, idx) => {
+        // Tab pill
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'shrink-0 px-4 py-2 rounded-full font-sans text-xs tracking-wide transition border';
+        tab.textContent = fn.shortTitle;
+        tab.addEventListener('click', () => goToFunction(idx));
+        tabsEl.appendChild(tab);
+
+        // Card slide
+        const slide = document.createElement('div');
+        slide.className = 'swipe-slide px-0.5';
+        const swatchesHtml = fn.swatches
+          .map(
+            (hex) =>
+              `<span class="w-5 h-5 rounded-full border border-black/15 shadow-sm inline-block" style="background:${hex}" title="${hex}"></span>`
+          )
+          .join('');
+
+        slide.innerHTML = `
+          <div class="rounded-2xl bg-ivory-50 border border-gold-400/60 p-6 shadow-md text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold-400 to-transparent"></div>
+            <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-terracotta font-medium mb-1">
+              Event 0${idx + 1}
+            </p>
+            <h4 class="font-display text-2xl text-maroon-900 mb-2">${fn.title}</h4>
+            <p class="font-serif italic text-sm text-ink/75 mb-4">${fn.note}</p>
+
+            <div class="grid grid-cols-2 gap-3 text-left bg-ivory-100/80 rounded-xl p-3.5 border border-gold-300/40 mb-4">
+              <div>
+                <span class="block font-sans text-[9px] uppercase tracking-[0.2em] text-ink/55">Date</span>
+                <span class="font-serif text-base text-maroon-900 font-medium">${fn.dayDate}</span>
+              </div>
+              <div>
+                <span class="block font-sans text-[9px] uppercase tracking-[0.2em] text-ink/55">Time</span>
+                <span class="font-serif text-base text-maroon-900 font-medium">${fn.time}</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-gold-300/40 flex flex-col items-center gap-1.5">
+              <span class="font-sans text-[9px] uppercase tracking-[0.22em] text-ink/55">Dress Code</span>
+              <span class="font-serif text-base text-maroon-900">${fn.dressCode}</span>
+              <span class="font-sans text-[11px] text-terracotta">${fn.colorTheme}</span>
+              <div class="flex items-center gap-2 mt-1">${swatchesHtml}</div>
+            </div>
+          </div>
+        `;
+        trackEl.appendChild(slide);
+
+        // Dot
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'h-1.5 rounded-full transition-all duration-300';
+        dot.addEventListener('click', () => goToFunction(idx));
+        dotsEl.appendChild(dot);
+      });
+
+      updateFunctionUI();
+
+      bindSwipe(
+        document.getElementById('functionsViewport'),
+        () => goToFunction(Math.min(WEDDING_CONFIG.functions.length - 1, activeFunctionIdx + 1)),
+        () => goToFunction(Math.max(0, activeFunctionIdx - 1))
+      );
+    }
+
+    function goToFunction(idx) {
+      activeFunctionIdx = idx;
+      updateFunctionUI();
+    }
+
+    function updateFunctionUI() {
+      const trackEl = document.getElementById('functionsTrack');
+      trackEl.style.transform = `translateX(-${activeFunctionIdx * 100}%)`;
+
+      const tabs = document.getElementById('functionTabs').children;
+      const dots = document.getElementById('functionsDots').children;
+
+      for (let i = 0; i < tabs.length; i++) {
+        if (i === activeFunctionIdx) {
+          tabs[i].className =
+            'shrink-0 px-4 py-2 rounded-full font-sans text-xs tracking-wide transition border bg-maroon-900 text-ivory-50 border-maroon-900 shadow-sm';
+          dots[i].className = 'h-1.5 w-6 rounded-full bg-maroon-900 transition-all duration-300';
+        } else {
+          tabs[i].className =
+            'shrink-0 px-4 py-2 rounded-full font-sans text-xs tracking-wide transition border bg-ivory-50 text-maroon-900 border-gold-400/60';
+          dots[i].className = 'h-1.5 w-1.5 rounded-full bg-gold-400/60 transition-all duration-300';
+        }
+      }
+    }
+
+    /* =====================================================================
+       5. "OUR STORY" PHOTO CAROUSEL
+       ===================================================================== */
+    let activeStoryIdx = 0;
+
+    function renderStoryCarousel() {
+      const trackEl = document.getElementById('storyTrack');
+      const dotsEl = document.getElementById('storyDots');
+      trackEl.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      WEDDING_CONFIG.photos.forEach((photo, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'swipe-slide';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col';
+
+        const imgBox = document.createElement('div');
+        imgBox.className = 'relative aspect-[4/4.6] rounded-xl overflow-hidden bg-maroon-900/10';
+
+        const img = document.createElement('img');
+        img.alt = photo.tag;
+        img.className = 'w-full h-full object-cover';
+        setImgWithFallback(img, photo.url);
+
+        const badge = document.createElement('span');
+        badge.className =
+          'absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory-50/85 backdrop-blur-sm text-[9px] font-sans uppercase tracking-[0.18em] text-maroon-900';
+        badge.textContent = photo.tag;
+
+        imgBox.appendChild(img);
+        imgBox.appendChild(badge);
+
+        const captionBox = document.createElement('div');
+        captionBox.className = 'px-3 py-4 text-center';
+        captionBox.innerHTML = `<p class="font-serif italic text-base text-ink/90 leading-snug">“${photo.caption}”</p>`;
+
+        wrapper.appendChild(imgBox);
+        wrapper.appendChild(captionBox);
+        slide.appendChild(wrapper);
+        trackEl.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'h-1.5 rounded-full transition-all duration-300';
+        dot.addEventListener('click', () => goToStory(idx));
+        dotsEl.appendChild(dot);
+      });
+
+      document.getElementById('storyPrev').addEventListener('click', () => {
+        const total = WEDDING_CONFIG.photos.length;
+        goToStory((activeStoryIdx - 1 + total) % total);
+      });
+      document.getElementById('storyNext').addEventListener('click', () => {
+        const total = WEDDING_CONFIG.photos.length;
+        goToStory((activeStoryIdx + 1) % total);
+      });
+
+      bindSwipe(
+        document.getElementById('storyViewport'),
+        () => goToStory((activeStoryIdx + 1) % WEDDING_CONFIG.photos.length),
+        () => goToStory((activeStoryIdx - 1 + WEDDING_CONFIG.photos.length) % WEDDING_CONFIG.photos.length)
+      );
+
+      updateStoryUI();
+    }
+
+    function goToStory(idx) {
+      activeStoryIdx = idx;
+      updateStoryUI();
+    }
+
+    function updateStoryUI() {
+      document.getElementById('storyTrack').style.transform = `translateX(-${activeStoryIdx * 100}%)`;
+      const dots = document.getElementById('storyDots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className =
+          i === activeStoryIdx
+            ? 'h-1.5 w-6 rounded-full bg-maroon-900 transition-all duration-300'
+            : 'h-1.5 w-1.5 rounded-full bg-gold-400/60 transition-all duration-300';
+      }
+    }
+
+    /* =====================================================================
+       7. BACKGROUND MUSIC (CUSTOM MP3 OR GENTLE WEB AUDIO AMBIENT CHORDS)
+       ===================================================================== */
+    const musicToggle = document.getElementById('musicToggle');
+    const eqIcon = document.getElementById('eqIcon');
+    const bgAudio = document.getElementById('bgAudio');
+    let isPlaying = false;
+    let audioCtx = null;
+    let ambientTimer = null;
+
+    function playAmbientChord() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      // Warm romantic major-9th harmonic progression
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00], // G6
+      ];
+      const chord = chords[Math.floor(Math.random() * chords.length)];
+
+      chord.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.028, now + 1.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 5.0);
+      });
+    }
+
+    function toggleMusic() {
+      if (WEDDING_CONFIG.audioSrc) {
+        if (!bgAudio.src) bgAudio.src = WEDDING_CONFIG.audioSrc;
+        if (isPlaying) {
+          bgAudio.pause();
+          isPlaying = false;
+          eqIcon.classList.remove('eq-playing');
+        } else {
+          bgAudio.play().catch(() => {});
+          isPlaying = true;
+          eqIcon.classList.add('eq-playing');
+        }
+        return;
+      }
+
+      // Built-in gentle Web Audio API ambient soundtrack
+      if (!isPlaying) {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          isPlaying = true;
+          eqIcon.classList.add('eq-playing');
+          playAmbientChord();
+          ambientTimer = setInterval(playAmbientChord, 4400);
+        } catch (err) {
+          console.warn('Web Audio not supported:', err);
+        }
+      } else {
+        isPlaying = false;
+        eqIcon.classList.remove('eq-playing');
+        clearInterval(ambientTimer);
+      }
+    }
+
+    musicToggle.addEventListener('click', toggleMusic);
+
+    /* =====================================================================
+       CUSTOMIZE MODAL & SCROLL REVEAL
+       ===================================================================== */
+    const customizeModal = document.getElementById('customizeModal');
+    document.getElementById('customizeBtn').addEventListener('click', () => {
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+    });
+    const closeModal = () => {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    };
+    document.getElementById('closeCustomize').addEventListener('click', closeModal);
+    document.getElementById('closeCustomizeBtn').addEventListener('click', closeModal);
+    customizeModal.addEventListener('click', (e) => {
+      if (e.target === customizeModal) closeModal();
+    });
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll('.reveal-section').forEach((el) => observer.observe(el));
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initContent();
+      renderFunctions();
+      renderStoryCarousel();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
